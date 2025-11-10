@@ -1,0 +1,780 @@
+<!doctypehtml>
+    <html lang=en>
+    <meta charset=UTF-8>
+    <meta content="width=device-width,initial-scale=1" name=viewport>
+    <title>Mehezabin - Full-Stack Developer</title>
+    <link href=https://fonts.googleapis.com rel=preconnect>
+    <link href=https://fonts.gstatic.com rel=preconnect crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Audiowide&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,100;1,400;1,700;1,900&display=swap"
+        rel=stylesheet>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* --- FIX: ADD SCROLL MARGIN FOR STICKY HEADER --- */
+        section {
+            scroll-margin-top: 100px;
+            /* Header height (approx 80px) + extra spacing */
+        }
+
+        /* ------------------------------------------------ */
+
+        :root {
+            --primary-color: #007BFF;
+            --accent-color: #0056b3;
+            --border-color: #dee2e6;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --bg-light: #f8f9fa
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: Lato, sans-serif;
+            line-height: 1.6;
+            color: #343a40
+        }
+
+        img {
+            max-width: 100%;
+            height: auto
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color .3s
+        }
+
+        a:hover {
+            color: var(--accent-color)
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: Audiowide, sans-serif;
+            color: #212529
+        }
+
+        .btn {
+            padding: 10px 30px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border-radius: 4px;
+            display: inline-block;
+            transition: background-color .3s;
+            text-transform: uppercase;
+            font-weight: 700
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color)
+        }
+
+        .menu {
+            display: flex;
+            gap: 20px
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 30px;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #fff;
+            z-index: 10;
+            position: sticky;
+            top: 0px;
+        }
+
+        .menu li {
+            list-style: none
+        }
+
+        .logo {
+            display: flex;
+            color: var(--primary-color);
+            font-family: Audiowide, sans-serif;
+            font-size: 28px;
+            font-weight: 700
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 30px
+        }
+
+        .hero img {
+            max-width: 800px;
+            border-radius: 50%;
+            margin-bottom: 25px;
+            box-shadow: none;
+            border: none
+        }
+
+        .about {
+            width: 90%;
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 30px;
+            border: 1px solid var(--primary-color);
+            border-left: 8px solid var(--primary-color);
+            border-radius: 8px;
+            background-color: #fff
+        }
+
+        .about h2 {
+            margin-bottom: 15px
+        }
+
+        .heropara {
+            margin-bottom: 30px;
+            margin-top: 10px;
+            font-size: 1.2em;
+            color: #555
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 5px
+        }
+
+        h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            text-transform: uppercase
+        }
+
+        .servicebox {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 30px auto 0;
+            text-align: center;
+            gap: 30px;
+            justify-content: center
+        }
+
+        .service h2 {
+            margin-bottom: 10px
+        }
+
+        .service {
+            padding: 60px 30px;
+            text-align: center;
+            background-color: var(--bg-light)
+        }
+
+        .servicebox>div {
+            flex: 1 1 250px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            min-width: 250px;
+            background-color: #fff;
+            transition: transform .3s, box-shadow .3s
+        }
+
+        .servicebox>div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow-color);
+            border-color: var(--primary-color)
+        }
+
+        .servicedev {
+            border: 1px solid var(--primary-color);
+            box-shadow: 0 10px 20px var(--shadow-color)
+        }
+
+        .client,
+        .contact,
+        .education,
+        .skillsection,
+        .team,
+        .work {
+            padding: 60px 30px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color)
+        }
+
+        .worktrank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px
+        }
+
+        .worktrank>div {
+            flex: 1 1 300px;
+            max-width: 350px;
+            text-align: left;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px var(--shadow-color);
+            transition: transform .3s
+        }
+
+        .worktrank>div:hover {
+            transform: scale(1.02)
+        }
+
+        .worktrank img {
+            width: 100%;
+            height: auto;
+            display: block
+        }
+
+        .worktrank h3 {
+            padding: 15px;
+            font-size: 1.3em;
+            color: var(--primary-color);
+            background-color: var(--bg-light);
+            margin: 0
+        }
+
+        .clientimg {
+            width: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color)
+        }
+
+        .client {
+            background-color: var(--bg-light)
+        }
+
+        .client h2 {
+            margin-bottom: 30px
+        }
+
+        .client>div {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow-color)
+        }
+
+        .client h3 {
+            margin-top: 15px
+        }
+
+        .client p {
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 1.1em;
+            color: #495057
+        }
+
+        .stars {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px
+        }
+
+        .stars img {
+            width: 24px
+        }
+
+        .skillsection h2 {
+            margin-bottom: 40px
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: flex-end
+        }
+
+        .skill {
+            flex: 1 1 200px;
+            max-width: 250px;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px
+        }
+
+        .skill img {
+            width: 70px;
+            margin-bottom: 10px
+        }
+
+        .skill h3 {
+            margin-bottom: 10px
+        }
+
+        .percent {
+            width: 100%;
+            height: 10px;
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            overflow: hidden
+        }
+
+        .percent div {
+            width: 0%;
+            height: 100%;
+            background-color: var(--primary-color)
+        }
+
+        .percentbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px
+        }
+
+        .education {
+            background-color: var(--bg-light)
+        }
+
+        .education-item {
+            max-width: 800px;
+            margin: 20px auto;
+            text-align: left;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px var(--shadow-color)
+        }
+
+        .education-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px
+        }
+
+        .education-item p {
+            font-size: .9em;
+            color: #555
+        }
+
+        .team-content {
+            max-width: 1000px;
+            margin: 0 auto
+        }
+
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px
+        }
+
+        .team-member {
+            text-align: center;
+            flex: 1 1 250px;
+            max-width: 300px;
+            border: none;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            padding: 30px;
+            background-color: #fff
+        }
+
+        .team-placeholder {
+            width: 120px;
+            height: 120px;
+            background-color: var(--bg-light);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: var(--primary-color);
+            font-family: Audiowide, sans-serif;
+            border: 3px solid var(--primary-color)
+        }
+
+        .team-member h3 {
+            margin-bottom: 5px
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 30px auto 0;
+            text-align: left;
+            padding: 30px;
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            background-color: #fff;
+            box-shadow: 0 5px 15px var(--shadow-color)
+        }
+
+        .contact-form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 700;
+            color: #343a40
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            transition: border-color .3s
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary-color);
+            outline: 0
+        }
+
+        .contact-form textarea {
+            resize: vertical
+        }
+
+        #menu-toggle {
+            display: none
+        }
+
+        .menu-icon {
+            display: none;
+            cursor: pointer;
+            font-size: 30px;
+            line-height: 1;
+            color: var(--primary-color);
+            z-index: 1001
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #343a40;
+            color: #fff;
+            font-size: .9em
+        }
+
+        @media (max-width:768px) {
+            .hero img {
+                max-width: 90%;
+                border-radius: 50%;
+                margin-bottom: 25px;
+                box-shadow: none;
+                border: none
+            }
+
+            h1 {
+                font-size: 2.5em
+            }
+
+            h2 {
+                font-size: 2em
+            }
+
+            .menu {
+                padding: 90px 30px 20px;
+                overflow-y: auto
+            }
+
+            header {
+                padding: 10px 20px;
+                position: sticky;
+                top: 0;
+                background: #fff
+            }
+
+            nav {
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none
+            }
+
+            .menu {
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                right: 0;
+                width: 70%;
+                height: 100vh;
+                background-color: #fff;
+                box-shadow: -2px 0 5px rgba(0, 0, 0, .1);
+                padding: 80px 30px 20px;
+                transform: translateX(100%);
+                transition: transform .3s ease-in-out;
+                z-index: 1000;
+                align-items: flex-start
+            }
+
+            .menu-icon {
+                display: block;
+                z-index: 1002
+            }
+
+            #menu-toggle:checked~nav {
+                pointer-events: auto
+            }
+
+            #menu-toggle:checked~nav .menu {
+                transform: translateX(0)
+            }
+
+            #menu-toggle:checked~nav .menu-icon::before {
+                content: "\2715"
+            }
+
+            .menu li {
+                margin-bottom: 20px;
+                width: 100%;
+                border-bottom: 1px solid var(--border-color);
+                padding-bottom: 10px
+            }
+
+            .hero {
+                padding: 40px 20px
+            }
+
+            .servicebox,
+            .skills,
+            .worktrank {
+                gap: 20px
+            }
+
+            .servicebox>div,
+            .skill,
+            .worktrank>div {
+                flex: 1 1 calc(50% - 10px);
+                min-width: unset
+            }
+        }
+
+        @media (max-width:576px) {
+            header {
+                padding: 10px 15px
+            }
+
+            h1 {
+                font-size: 2em
+            }
+
+            h2 {
+                font-size: 1.7em
+            }
+
+            .hero {
+                padding: 30px 15px
+            }
+
+            .servicebox>div,
+            .skill,
+            .worktrank>div {
+                flex: 1 1 100%;
+                max-width: 100%
+            }
+
+            .about {
+                margin: 30px auto;
+                padding: 20px;
+                width: 95%
+            }
+
+            .menu {
+                width: 100%
+            }
+        }
+    </style>
+    <header><a href=#home class=logo>Mehe.</a> <input id=menu-toggle type=checkbox> <label for=menu-toggle
+            class=menu-icon>☰</label>
+        <nav>
+            <ul class=menu>
+                <li><a href=#home>Home</a>
+                <li><a href=#about>About</a>
+                <li><a href=#service>Service</a>
+                <li><a href=#work>Work</a>
+                <li><a href=#client>Client</a>
+                <li><a href=#skill>Skill</a>
+                <li><a href=#education>Education</a>
+                <li><a href=#team>Team</a>
+                <li><a href=#contact>Contact</a>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class=hero id=home><img alt="Mehezabin Portfolio Photo" src=hero.jpeg>
+            <div>
+                <h1>Hello I'm Mehezabin</h1>
+                <p class=heropara>Building <b>responsive</b>, <b>scalable</b>, and delightful<br>web applications from
+                    concept to deployment.</p><a href=#contact class=btn>Hire me</a>
+            </div>
+        </section>
+        <section class=about id=about>
+            <h2>About Me</h2>
+            <p>I am a passionate <b>Web Developer</b> with over 5 years of experience in creating and managing web
+                applications. My expertise lies in Front-end technologies, specifically <b>HTML</b>, <b>CSS</b>, and
+                <b>JavaScript</b>, enabling me to deliver high-quality, user-centric digital solutions. My approach
+                centers on combining clean, efficient code with user-centric design to deliver high-performing digital
+                solutions. I believe in continuous learning and tackling new challenges head-on.
+        </section>
+        <section class=service id=service>
+            <h2>Services</h2>
+            <p>Building responsive, scalable, and delightful web<br>applications from concept to deployment
+            <div class=servicebox>
+                <div>
+                    <h3>🎨 Website Design</h3>
+                    <p>Design your beautiful, modern, and user-friendly website with a focus on <b>UI/UX principles</b>.
+                </div>
+                <div class=servicedev>
+                    <h3>💻 Development</h3>
+                    <p>Develop your design into a functional, <b>responsive</b> web application using technologies like
+                        <b>HTML/CSS/JS</b>.
+                </div>
+                <div>
+                    <h3>🌐 Wordpress</h3>
+                    <p>Build fast, <b>SEO friendly</b>, and highly customizable websites using the popular WordPress
+                        platform.
+                </div>
+            </div>
+        </section>
+        <section class=work id=work>
+            <h2>My Works</h2>
+            <div class=worktrank>
+                <div><img alt="Travel Website Mockup" src=work1.jpg>
+                    <h3>Travel Website</h3>
+                </div>
+                <div><img alt="Business Website Mockup" src=work2.jpg>
+                    <h3>Business Website</h3>
+                </div>
+                <div><img alt="Portfolio Website Mockup" src=work3.jpg>
+                    <h3>Portfolio Website</h3>
+                </div>
+            </div>
+        </section>
+        <section class=client id=client>
+            <h2>What Client Say</h2>
+            <div><img alt="Client Avatar" src=Client.png class=clientimg>
+                <h3>Abdul Karim</h3>
+                <p>"Mehezabin is a very talented web developer. She made three websites, which were beautiful and fast.
+                    Highly recommend her services!"
+                <div class=stars><img alt="Star Rating" src=Star.png> <img alt="Star Rating" src=Star.png> <img
+                        alt="Star Rating" src=Star.png> <img alt="Star Rating" src=Star.png> <img alt="Star Rating"
+                        src=Star.png></div>
+            </div>
+        </section>
+        <section class=skillsection id=skill>
+            <h2>My Skills</h2>
+            <div class=skills>
+                <div class=skill><img alt="HTML5 Logo" src=html.png>
+                    <h3>Html5</h3>
+                    <div class=percentbox>
+                        <p>95%
+                        <div class=percent>
+                            <div style=width:95%></div>
+                        </div>
+                    </div>
+                </div>
+                <div class=skill><img alt="CSS3 Logo" src=css.png>
+                    <h3>Css3</h3>
+                    <div class=percentbox>
+                        <p>90%
+                        <div class=percent>
+                            <div style=width:90%></div>
+                        </div>
+                    </div>
+                </div>
+                <div class=skill><img alt="Bootstrap Logo" src=bs.jpeg>
+                    <h3>Bootstrap</h3>
+                    <div class=percentbox>
+                        <p>85%
+                        <div class=percent>
+                            <div style=width:85%></div>
+                        </div>
+                    </div>
+                </div>
+                <div class=skill><img alt="JavaScript Logo" src=js.png>
+                    <h3>Javascript</h3>
+                    <div class=percentbox>
+                        <p>80%
+                        <div class=percent>
+                            <div style=width:80%></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class=education id=education>
+            <h2>🎓 My Education</h2>
+            <div class=education-item>
+                <h3>Diploma in Computer Science</h3>
+                <p>Bogura Polytechnic Institute, 2021 - 2025
+                <p>Focus on software development principles and digital technology.
+            </div>
+            <div class=education-item>
+                <h3>Secondary School Certificate (SSC)</h3>
+                <p>Alhaj Jalal Uddin, 2021
+                <p>Science Group.
+            </div>
+        </section>
+        <section class=team id=team>
+            <h2>🤝 My Team (Collaborators)</h2>
+            <p>I often collaborate with these talented individuals on larger projects.
+            <div class=team-content>
+                <div class=team-grid>
+                    <div class=team-member>
+                        <div class=team-placeholder>A.J.</div>
+                        <h3>Alex J.</h3>
+                        <p>UI/UX Designer
+                    </div>
+                    <div class=team-member>
+                        <div class=team-placeholder>S.M.</div>
+                        <h3>Sarah M.</h3>
+                        <p>Backend Architect
+                    </div>
+                    <div class=team-member>
+                        <div class=team-placeholder>D.K.</div>
+                        <h3>David K.</h3>
+                        <p>DevOps Specialist
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class=contact id=contact>
+            <h2>📧 Get In Touch</h2>
+            <p>I'd love to hear about your project or opportunity. Send me a message!
+            <form class=contact-form><label for=name>Name:</label> <input id=name name=name required> <label
+                    for=email>Email:</label> <input id=email name=email required type=email> <label
+                    for=subject>Subject:</label> <input id=subject name=subject> <label for=message>Message:</label>
+                <textarea id=message name=message required rows=5></textarea> <button class=btn style=margin-top:20px
+                    type=submit>Send Message</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>© 2025 Mehe. All rights reserved. Built by a passionate developer.
+    </footer>
+    <script>// Fix for mobile menu closing on link click
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const menuLinks = document.querySelectorAll('.menu a');
+
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    // Uncheck the menu toggle to close the menu
+                    menuToggle.checked = false;
+                });
+            });
+        });</script>
